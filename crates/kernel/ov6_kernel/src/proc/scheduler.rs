@@ -119,7 +119,7 @@ pub fn schedule() -> ! {
     }
 }
 
-/// Gives up the CPU for one shceduling round.
+/// Gives up the CPU for one scheduling round.
 pub fn yield_(p: &Proc) {
     let mut shared = p.shared.lock();
     assert!(matches!(shared.state, ProcState::Running));

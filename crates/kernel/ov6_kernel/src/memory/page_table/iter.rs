@@ -61,9 +61,9 @@ impl<'a> Iterator for Entries<'a> {
 
             assert_eq!(level_va.level_idx(*level - 1), 0);
             let level_min_va = level_va.with_level_idx(*level - 1, 0);
-            let leval_max_va = level_va.with_level_idx(*level - 1, 511);
+            let level_max_va = level_va.with_level_idx(*level - 1, 511);
             let level_min_idx = VirtAddr::max(min_va, level_min_va).level_idx(*level - 1);
-            let level_max_idx = VirtAddr::min(max_va, leval_max_va).level_idx(*level - 1);
+            let level_max_idx = VirtAddr::min(max_va, level_max_va).level_idx(*level - 1);
 
             let pt = pte.get_page_table().unwrap();
             let it = (level_min_idx..=level_max_idx)
@@ -141,9 +141,9 @@ impl<'a> Iterator for LeavesMut<'a> {
                 return Some((*level, level_min_va, pte));
             }
 
-            let leval_max_va = level_min_va.with_level_idx(*level - 1, 511);
+            let level_max_va = level_min_va.with_level_idx(*level - 1, 511);
             let level_min_idx = VirtAddr::max(min_va, level_min_va).level_idx(*level - 1);
-            let level_max_idx = VirtAddr::min(max_va, leval_max_va).level_idx(*level - 1);
+            let level_max_idx = VirtAddr::min(max_va, level_max_va).level_idx(*level - 1);
 
             let pt = pte.get_page_table_mut().unwrap();
             let it = (level_min_idx..=level_max_idx).zip(&mut pt.0[level_min_idx..=level_max_idx]);

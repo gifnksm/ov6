@@ -362,7 +362,7 @@ impl IndirectBlock {
         });
     }
 
-    /// Cleas the all indirect block reference, returning all block numbers as
+    /// Clears all indirect block references, returning all block numbers as
     /// an iterator.
     pub fn drain(&mut self) -> impl Iterator<Item = Option<BlockNo>> + '_ {
         self.0.iter_mut().map(|bn| {
